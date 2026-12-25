@@ -50,7 +50,7 @@ export default function Chrome() {
 
       <dialog ref={menu} className="menu" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }} aria-label="Menu">
         <div className="menu__top"><Lockup /><button type="button" onClick={() => setOpen(false)}>Close</button></div>
-        <ul>{[{ href: "/", label: "Home" }, ...nav, { href: "/contact", label: "Contact" }].map((n, i) => <li key={n.href} style={{ "--n": i } as React.CSSProperties}><Link href={n.href} aria-current={path === n.href ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</Link></li>)}</ul>
+        <ul>{[...nav, { href: "/contact", label: "Contact" }].map((n, i) => <li key={n.href} style={{ "--n": i } as React.CSSProperties}><Link href={n.href} aria-current={path === n.href ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</Link></li>)}</ul>
         <div className="menu__foot"><span>Show prices in</span><CurrencySwitch /></div>
       </dialog>
     </>

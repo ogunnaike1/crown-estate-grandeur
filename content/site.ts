@@ -14,6 +14,7 @@ export const site = {
 export const exchange = { ngnPerUsd: 1396.96, date: "24 December 2026" };
 
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/properties", label: "Properties" },
   { href: "/land-banking", label: "Land banking" },
   { href: "/leasing", label: "Leasing" },
