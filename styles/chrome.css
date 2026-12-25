@@ -1,8 +1,7 @@
 .lockup { display: inline-flex; align-items: center; gap: 12px; } .lockup img:first-child { width: 46px; height: auto; } .lockup img:last-child { width: 208px; height: auto; }
-.bar { position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; gap: 28px; padding: 14px var(--gut); color: var(--color-chalk); transition: transform .5s var(--slow); }
+.bar { position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; gap: 28px; padding: 14px var(--gut); color: var(--color-chalk); }
 .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .04) 0 1px, transparent 1px 9px), rgb(10 16 51 / .88); backdrop-filter: blur(18px) saturate(1.4); clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); transition: opacity .4s; }
 .bar[data-home="true"]:not([data-solid="true"])::before { opacity: 0; }
-.bar[data-away="true"]:not(:focus-within) { transform: translateY(-110%); }
 .bar nav { display: flex; gap: clamp(14px, 2vw, 34px); margin-left: auto; } .bar nav a { font-weight: 550; padding: 10px 0; position: relative; white-space: nowrap; }
 .bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.5px; background: var(--color-brass); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--slow); }
 .bar nav a:hover::after, .bar nav a[aria-current]::after { transform: scaleX(1); }

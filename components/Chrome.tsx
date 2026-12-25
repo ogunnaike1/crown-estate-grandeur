@@ -24,8 +24,7 @@ export default function Chrome() {
     return () => { cancelAnimationFrame(raf); l.destroy(); };
   }, []);
   useEffect(() => {
-    let y = scrollY;
-    const on = () => { const n = scrollY, el = bar.current; if (!el) return; el.dataset.solid = String(n > innerHeight * 0.12); if (Math.abs(n - y) > 6) { el.dataset.away = String(n > y && n > innerHeight * 0.2); y = n; } };
+    const on = () => { if (bar.current) bar.current.dataset.solid = String(scrollY > innerHeight * 0.12); };
     on(); addEventListener("scroll", on, { passive: true }); return () => removeEventListener("scroll", on);
   }, [path]);
   useEffect(() => { setOpen(false); }, [path]);
